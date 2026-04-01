@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ EXCLUSIVE AI TOOLS ACCESS ⚡</title>
+    <style>
+        body { background-color: #000; color: #00FF00; font-family: 'Courier New', monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+        
+        #overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; text-align: center; border: 5px solid #00FF00; }
+        .view-btn { border: 3px solid #00FF00; padding: 25px 50px; font-size: 24px; color: #00FF00; background: #001a00; cursor: pointer; animation: pulse 1.2s infinite; font-weight: bold; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 255, 0, 0.8); } 70% { box-shadow: 0 0 0 30px rgba(0, 255, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 255, 0, 0); } }
+
+        .crack-warning { color: #ff0000; font-size: 28px; font-weight: bold; text-align: center; margin: 15px; text-transform: uppercase; border: 6px solid #ff0000; padding: 15px; animation: flash 0.4s infinite; display: none; background: #200; }
+        @keyframes flash { 0% { opacity: 1; border-color: #f00; } 50% { opacity: 0.5; border-color: #fff; } 100% { opacity: 1; border-color: #f00; } }
+
+        #terminal { width: 95%; max-width: 800px; background: rgba(0, 5, 0, 0.98); padding: 20px; border: 2px solid #f00; height: 420px; overflow-y: auto; display: none; box-shadow: 0 0 50px rgba(255, 0, 0, 0.3); }
+        .copy-log { color: #00FFFF; font-weight: bold; margin: 4px 0; }
+        .red-alert { color: #ff0000; font-weight: bold; font-size: 18px; }
+        
+        .progress-container { width: 100%; background: #111; border: 2px solid #f00; margin: 20px 0; height: 35px; position: relative; display: none; }
+        #progress-bar { width: 0%; height: 100%; background: #f00; transition: width 0.1s linear; }
+        #progress-text { position: absolute; width: 100%; text-align: center; line-height: 35px; font-weight: bold; color: white; font-size: 18px; text-shadow: 1px 1px #000; }
+
+        #final-msg { display: none; text-align: center; font-size: 3rem; color: #fff; background: #f00; padding: 40px; border: 12px double white; box-shadow: 0 0 150px #f00; z-index: 2000; position: fixed; width: 80%; text-transform: uppercase; }
+    </style>
+</head>
+<body onclick="startPrank()">
+
+    <div id="overlay">
+        <h1 style="color:#00FF00; margin-bottom: 20px; font-size: 36px;">🤖 AI MASTER-PACK PRO 🤖</h1>
+        <p style="color:#fff; font-size: 20px; margin-bottom: 40px;">Get Access to 1000+ Premium AI Tools for FREE<br>(ChatGPT-5 Preview, Midjourney Pro, etc.)</p>
+        <div class="view-btn">🚀 DOWNLOAD & VIEW TOOLS NOW</div>
+        <p style="color:#555; margin-top:20px;">Server Status: Online | Users: 14,022</p>
+    </div>
+
+    <div class="crack-warning" id="warning-box">
+        ⚠️ DANGER: YOUR SYSTEM IS CRACKING! ⚠️<br>
+        <span style="font-size: 18px;">IF YOU LEAVE FROM THIS, YOUR HARDWARE WILL BE DESTROYED!</span>
+    </div>
+
+    <div id="terminal">
+        <div id="logs"></div>
+        <div class="progress-container" id="p-cont">
+            <div id="progress-bar"></div>
+            <div id="progress-text">INITIALIZING... 0%</div>
+        </div>
+    </div>
+
+    <div id="final-msg">YOU HAVE BEEN FOOLED BY DEXSAN 😎</div>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playBeep(f, d, type = 'sine') {
+            const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+            o.type = type; o.connect(g); g.connect(audioCtx.destination);
+            o.frequency.value = f; o.start(); setTimeout(() => o.stop(), d);
+        }
+
+        function playVictorySound() {
+            const notes = [523.25, 659.25, 783.99, 1046.50]; 
+            notes.forEach((freq, i) => {
+                setTimeout(() => playBeep(freq, 200, 'square'), i * 150);
+            });
+        }
+
+        function startPrank() {
+            const overlay = document.getElementById('overlay');
+            if(overlay.style.display === 'none') return;
+            
+            overlay.style.display = 'none';
+            document.getElementById('warning-box').style.display = 'block';
+            document.getElementById('terminal').style.display = 'block';
+            runPrankLogic();
+        }
+
+        const lines = [
+            "> [!] ERROR: Fake_Link_Detected...",
+            "> [system] REDIRECTING TO DEXSAN_EXPLOIT_v4",
+            "> [status] ACCESSING WHATSAPP DATABASE... [DONE]",
+            "> [decrypt] AES-256 ENCRYPTION BYPASSED",
+            "> [action] SCANNING FOR PRIVATE MEDIA...",
+            "> [info] WHATSAPP CHATS: 5,432 files found.",
+            "> [info] DCIM PHOTOS: 2,110 files found.",
+            "> [info] PRIVATE VIDEOS: 104 files found.",
+            "> ------------------------------------------------------",
+            "> [!] IF YOU LEAVE FROM THIS, YOUR SYSTEM WILL CRACK! [!]",
+            "> [!] UPLOADING DATA TO REMOTE SERVER...",
+            "> ------------------------------------------------------"
+        ];
+
+        let idx = 0;
+        function runPrankLogic() {
+            if (idx < lines.length) {
+                let p = document.createElement('p');
+                p.textContent = lines[idx];
+                if(lines[idx].includes("[!]")) p.className = "red-alert";
+                if(lines[idx].includes("[info]")) p.style.color = "#FFD700";
+                document.getElementById('logs').appendChild(p);
+                document.getElementById('logs').scrollTop = document.getElementById('logs').scrollHeight;
+                playBeep(400, 100);
+                idx++;
+                setTimeout(runPrankLogic, 1000);
+            } else {
+                startBar();
+            }
+        }
+
+        function startBar() {
+            document.getElementById('p-cont').style.display = 'block';
+            let w = 0;
+            const files = ["COPYING: WhatsApp_Database...", "COPYING: Personal_Photos...", "COPYING: Videos_Backup...", "COPYING: Cloud_Sync_Data..."];
+
+            function step() {
+                if (w >= 100) {
+                    showFinal();
+                } else {
+                    w++;
+                    document.getElementById('progress-bar').style.width = w + '%';
+                    document.getElementById('progress-text').textContent = "DATA EXFILTRATION: " + w + "%";
+                    
+                    let d;
+                    if (w <= 10) { d = 1500; playBeep(200, 300); }
+                    else if (w <= 60) { d = 70; playBeep(600, 20); }
+                    else if (w <= 89) { d = 30; playBeep(900, 10); }
+                    else { d = 4000; playBeep(100, 1000); } 
+
+                    if(w % 20 == 0) {
+                        let p = document.createElement('p');
+                        p.className = "copy-log";
+                        p.textContent = `> [transferring] ${files[Math.floor(w/26)]} ... OK`;
+                        document.getElementById('logs').appendChild(p);
+                        document.getElementById('logs').scrollTop = document.getElementById('logs').scrollHeight;
+                    }
+
+                    if(w % 5 == 0) document.body.style.background = (w % 10 == 0) ? "#300" : "#000";
+                    setTimeout(step, d);
+                }
+            }
+            step();
+        }
+
+        function showFinal() {
+            playBeep(50, 2000);
+            document.body.innerHTML = ""; 
+            document.body.style.background = "#000";
+            setTimeout(() => {
+                document.body.style.background = "#f00";
+                const msg = document.createElement('div');
+                msg.id = "final-msg";
+                msg.style.display = "block";
+                msg.textContent = "YOU HAVE BEEN FOOLED BY DEXSAN 😎";
+                document.body.appendChild(msg);
+                playVictorySound();
+            }, 4500);
+        }
+    </script>
+</body>
+</html>
